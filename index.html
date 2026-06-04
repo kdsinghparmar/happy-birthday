@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Mamma!🎉</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffe6e6, #ffb3b3);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+        .container {
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
+        h1 {
+            color: #ff4d6d;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        .hidden {
+            display: none !important;
+        }
+        /* Balloons Section */
+        .balloon-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            position: relative;
+            height: 150px;
+        }
+        .balloon {
+            width: 50px;
+            height: 65px;
+            background: #ff758f;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            position: relative;
+            cursor: pointer;
+            animation: float 3s ease-in-out infinite alternate;
+            transition: transform 0.2s;
+        }
+        .balloon:nth-child(2) { background: #70e000; animation-delay: 0.5s; }
+        .balloon:nth-child(3) { background: #4cc9f0; animation-delay: 1s; }
+        .balloon::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 22px;
+            width: 0;
+            height: 0;
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
+            border-bottom: 8px solid inherit;
+        }
+        .balloon-string {
+            width: 2px;
+            height: 50px;
+            background: #999;
+            position: absolute;
+            bottom: -50px;
+            left: 24px;
+        }
+        .special-text {
+            font-size: 1.3rem;
+            color: #c9184a;
+            font-weight: bold;
+            margin-top: 20px;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        button {
+            padding: 12px 30px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        .btn-yes { background-color: #ff4d6d; color: white; }
+        .btn-no { background-color: #ccc; color: #333; }
+        button:hover { transform: scale(1.1); }
+        
+        /* Letter Box */
+        .letter-box {
+            background: #fff0f3;
+            border: 2px dashed #ff758f;
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: #ff4d6d;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .note {
+            font-size: 1.1rem;
+            color: #333;
+            line-height: 1.6;
+            white-space: pre-line;
+            text-align: left;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            border-left: 5px solid #ff4d6d;
+        }
+
+        /* Animations */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes float {
+            0% { transform: translateY(0) rotate(-3deg); }
+            100% { transform: translateY(-15px) rotate(3deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Element (Birthday Song Link) -->
+    <audio id="bday-song" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" preload="auto"></audio>
+
+    <!-- STEP 1: Happy Birthday screen -->
+    <div id="step1" class="container">
+        <h1>Happy Birthday Mamma! 🎉</h1>
+        <button class="btn-yes" onclick="goToStep2()">Next ❤️</button>
+    </div>
+
+    <!-- STEP 2: Balloons Screen -->
+    <div id="step2" class="container hidden">
+        <h1>Pop the Balloons! 🎈</h1>
+        <div class="balloon-container">
+            <div class="balloon" onclick="popBalloon(this)"><div class="balloon-string"></div></div>
+            <div class="balloon" onclick="popBalloon(this)"><div class="balloon-string"></div></div>
+            <div class="balloon" onclick="popBalloon(this)"><div class="balloon-string"></div></div>
+        </div>
+        <p id="specialMsg" class="special-text">You are so special! ✨</p>
+        <button id="nextToGift" class="btn-yes hidden" onclick="goToStep3()">Next 👉</button>
+    </div>
+
+    <!-- STEP 3: Surprise Gift Query -->
+    <div id="step3" class="container hidden">
+        <h1>Do you want a surprise gift? 🎁</h1>
+        <div class="btn-group">
+            <button class="btn-yes" onclick="giveSurprise()">YES! 😍</button>
+            <button class="btn-no" id="noBtn" onmouseover="moveNoButton()">NO 😜</button>
+        </div>
+    </div>
+
+    <!-- STEP 4: Close Eyes & Song -->
+    <div id="step4" class="container hidden">
+        <h1>Close your eyes... 🙈</h1>
+        <p style="font-size: 1.2rem; margin: 20px 0; color: #555;">
+            Keep them closed until the song ends!
+        </p>
+        <div id="timer" style="font-size: 2rem; font-weight: bold; color: #ff4d6d;">10</div>
+    </div>
+
+    <!-- STEP 5: Click Letter Box -->
+    <div id="step5" class="container hidden">
+        <h1>You have a message! ✉️</h1>
+        <br>
+        <div id="letterBox" class="letter-box" onclick="openLetter()">
+            Click to open your special note 💖
+        </div>
+        <div id="finalNote" class="note hidden">
+            <!-- Aapka special note yahan aayega -->
+            Dear [Mamma],
+
+            Happy Birthday!🎉 On your special day, I want to take a moment to celebrate the incredible woman you are. Thank you for being my biggest cheerleader, my safe space, and my forever guide.Growing up, I never fully realized how many sacrifices you made and how much love you poured into our family just to make sure I had the best. Your strength, patience, and unwavering belief in me have shaped me into the person I am today. Whenever life gets overwhelming, your comforting words and warm hugs are exactly what I need to feel at home.You aren't just my mother; you are my greatest inspiration and my very first best friend. Thank you for your endless grace,
+            Hamesha khush rahiye! 🎂🎈✨
+        </div>
+    </div>
+
+    <script>
+        let poppedCount = 0;
+        const song = document.getElementById('bday-song');
+
+        function goToStep2() {
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+        }
+
+        function popBalloon(element) {
+            element.style.visibility = 'hidden';
+            poppedCount++;
+            if (poppedCount === 3) {
+                document.getElementById('specialMsg').style.opacity = '1';
+                document.getElementById('nextToGift').classList.remove('hidden');
+            }
+        }
+
+        function goToStep3() {
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.remove('hidden');
+        }
+
+        // Fun feature: Agar wo 'NO' par click karne ki koshish karein toh button bhag jayega
+        function moveNoButton() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 50);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 50);
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function giveSurprise() {
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('step4').classList.remove('hidden');
+            
+            // Song play hoga (Aap link change kar sakte hain audio tag mein)
+            song.play().catch(e => console.log("Audio play blocked by browser, waiting for user interaction."));
+            
+            // 10 second ka timer chala rahe hain (Aap song ke hisab se badha sakte hain, e.g., 20 or 30)
+            let timeLeft = 10; 
+            const countdown = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').innerText = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(countdown);
+                    song.pause(); // Song stop ho jayega
+                    goToStep5();
+                }
+            }, 1000);
+        }
+
+        function goToStep5() {
+            document.getElementById('step4').classList.add('hidden');
+            document.getElementById('step5').classList.remove('hidden');
+        }
+
+        function openLetter() {
+            document.getElementById('letterBox').classList.add('hidden');
+            document.getElementById('finalNote').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
